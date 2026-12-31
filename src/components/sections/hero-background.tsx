@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 
 const GRID = 64;
 const BEAMS = 6;
-const ORANGE = "250 88 45";
+/** Same value as --brand in globals.css; a canvas needs it as a literal. */
+const BRAND = "0 115 230";
 const WHITE = "255 255 255";
 
 /**
@@ -46,14 +47,14 @@ export function HeroBackground() {
       const originY = height * 0.28;
       const length = Math.max(width, height) * 0.75;
       for (let i = 0; i < BEAMS; i++) {
-        const isOrange = i % 2 === 0;
-        const color = isOrange ? ORANGE : WHITE;
+        const isBrand = i % 2 === 0;
+        const color = isBrand ? BRAND : WHITE;
         const angle = (i / BEAMS) * Math.PI * 1.1 + 1.8;
         const endX = originX + Math.cos(angle) * length;
         const endY = originY + Math.sin(angle) * length;
 
         const gradient = ctx.createLinearGradient(originX, originY, endX, endY);
-        gradient.addColorStop(0, `rgb(${color} / ${isOrange ? 0.34 : 0.14})`);
+        gradient.addColorStop(0, `rgb(${color} / ${isBrand ? 0.5 : 0.14})`);
         gradient.addColorStop(1, `rgb(${color} / 0)`);
         ctx.strokeStyle = gradient;
         line(originX, originY, endX, endY);
@@ -124,7 +125,7 @@ export function HeroBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 print:hidden"
     >
-      <div className="absolute -top-24 right-0 h-[420px] w-full max-w-[620px] rounded-full bg-brand/15 blur-[120px]" />
+      <div className="absolute -top-24 right-0 h-[420px] w-full max-w-[620px] rounded-full bg-brand/20 blur-[120px]" />
       <canvas ref={canvasRef} className="absolute inset-0 size-full opacity-70" />
     </div>
   );

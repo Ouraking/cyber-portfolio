@@ -101,7 +101,7 @@ Raw colour values live on `:root`; `@theme inline` maps them into Tailwind's nam
 Naming caveats, all documented in `globals.css`:
 
 - `muted` is a **text** colour, not shadcn's muted surface. Use `text-muted`, never `bg-muted`. Surfaces are `surface` and `surface-2`; `band` is the alternating section background.
-- `accent` is orange for **text**, links, and focus rings, darkened on light surfaces to clear AA. `accent-solid` is the button fill. `brand`, the brightest orange, is for decoration and very large text only.
+- `accent` is blue for **text**, links, and focus rings, darkened on light surfaces and lightened on dark ones to clear AA. `accent-solid` is the button fill. `brand` is for decoration and very large text only. It points at `--color-pillar-blue`, the GRC domain's colour, so changing one changes both. The hero canvas, social preview card, and icon files hold their own copies.
 - `pillar-*` colours are decoration (dots, bars, card edges), never text.
 
 `success` and `danger` are semantic only — an earned credential or sent message, a form error. Motion is CSS keyframes and transitions plus one canvas behind the hero, which stops when it is off screen and draws a single still frame under reduced motion.
