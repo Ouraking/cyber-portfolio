@@ -20,7 +20,7 @@ export const BUILDING: BuildingItem[] = [
   {
     name: "Home lab",
     description:
-      "Self-hosted security architecture lab running Proxmox, pfSense, Wazuh, Docker, and Home Assistant OS — where I test what I design.",
+      "Self-hosted security architecture lab where I test what I design, running Proxmox, pfSense, Wazuh, Docker, and Home Assistant OS.",
     tags: ["Proxmox", "pfSense", "Wazuh", "Docker", "Home Assistant OS"],
   },
   {

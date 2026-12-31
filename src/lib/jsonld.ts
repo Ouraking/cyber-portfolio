@@ -17,7 +17,7 @@ import { MEMBERSHIPS, TCRC } from "@/data/community";
  * into the document. See the escaping note in layout.tsx.
  *
  * `alumniOf` is omitted entirely while education still holds placeholders:
- * publishing "[UNIVERSITY NAME — TODO]" as machine-readable structured data
+ * publishing "[UNIVERSITY NAME: TODO]" as machine-readable structured data
  * would be worse than publishing nothing.
  *
  * TCRC is its own Organization node with `founder` pointing back at the
@@ -71,7 +71,7 @@ export function buildJsonLd() {
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/#profilepage`,
         url: SITE_URL,
-        name: `${SITE.name} — ${SITE.role}`,
+        name: `${SITE.name} | ${SITE.role}`,
         mainEntity: { "@id": personId },
       },
     ],

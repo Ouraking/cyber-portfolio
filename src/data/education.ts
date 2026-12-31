@@ -3,10 +3,10 @@
  * /resume, and the JSON-LD all read this array.
  *
  * Every value is the owner's. A field that has not been supplied keeps a
- * [BRACKETED — TODO] placeholder rather than a guess: hasEducationPlaceholders()
+ * [BRACKETED: TODO] placeholder rather than a guess: hasEducationPlaceholders()
  * then flags the page and the JSON-LD omits alumniOf, so an unfilled field is
  * loud instead of shipping as a plausible-looking wrong answer. Pre-deploy
- * check: `grep -rn "— TODO\]" src/data/education.ts` must return nothing.
+ * check: `grep -n '"\[.*TODO\]"' src/data/education.ts` must return nothing.
  */
 export interface Education {
   degree: string;
@@ -51,7 +51,7 @@ export const EDUCATION: Education[] = [
     end: "2019",
     period: "Graduated 2019",
     highlights: [
-      "Direct-care and special-education background — translating complex technical concepts into accessible learning methodologies.",
+      "Direct-care and special-education background, translating complex technical concepts into accessible learning methodologies.",
     ],
   },
   {

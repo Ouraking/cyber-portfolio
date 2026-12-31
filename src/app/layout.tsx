@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   // with no title, description, or preview card.
   openGraph: {
     type: "profile",
-    siteName: `${SITE.name} — Security Portfolio`,
+    siteName: `${SITE.name} | Security Portfolio`,
     title: `${SITE.name} | ${SITE.role}`,
     description: SITE.description,
     url: "/",
