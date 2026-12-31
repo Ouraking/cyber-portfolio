@@ -17,11 +17,11 @@ export const OG_ALT = `${SITE.name} — ${SITE.role}`;
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-// Mirrors the :root tokens in globals.css.
-const BACKGROUND = "#0a0f1a";
-const FOREGROUND = "#f1f5f9";
+// Mirrors the .band-dark tokens in globals.css.
+const BACKGROUND = "#0d0e10";
+const FOREGROUND = "#f8fafc";
 const MUTED = "#94a3b8";
-const ACCENT = "#22d3ee";
+const ACCENT = "#fa582d";
 
 export function OgCard() {
   return (

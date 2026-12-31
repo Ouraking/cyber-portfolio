@@ -16,7 +16,7 @@ Statically prerendered, no backend, no tracking scripts.
 | Icons | lucide-react |
 | UI primitives | shadcn/ui (`components.json`; components in `src/components/ui`) |
 | Motion | CSS only — no animation library |
-| Fonts | Geist Sans / Geist Mono via `next/font` (self-hosted at build time) |
+| Fonts | Figtree / JetBrains Mono via `next/font` (self-hosted at build time) |
 | Contact form | Formsubmit.co (no server needed) |
 | Hosting | Vercel |
 
@@ -63,10 +63,10 @@ src/
 ├── components/
 │   ├── sections/               one file per home-page section
 │   ├── ui/                     navbar, footer, Section, Headshot,
-│   │                           SocialLinks, ScrollReveal, shadcn button
+│   │                           FilterBar, ThemeToggle, ScrollReveal, shadcn button
 │   └── og-card.tsx             shared social-card design
 ├── data/                       projects, skills, certifications,
-│                               education, now
+│                               education, building, community, now
 └── lib/
     ├── site.ts                 identity and contact — single source of truth
     ├── nav.ts                  nav links, shared by navbar and footer
@@ -78,13 +78,13 @@ src/
 
 ## Placeholders and the headshot
 
-**Education** — `src/data/education.ts` holds real values, but the placeholder guard is still wired: if any field is ever set back to a `[BRACKETED — TODO]` value (say, while adding a degree whose dates are not yet known), the Background section and `/resume` render a visible warning and the JSON-LD omits `alumniOf` rather than publishing the placeholder as structured data. The pre-deploy check is unchanged:
+**Education** — `src/data/education.ts` holds real values, but the placeholder guard is still wired: if any field is ever set back to a `[BRACKETED — TODO]` value (say, while adding a degree whose dates are not yet known), the Credentials section and `/resume` render a visible warning and the JSON-LD omits `alumniOf` rather than publishing the placeholder as structured data. The pre-deploy check is unchanged:
 
 ```bash
 grep -rn "— TODO\]" src/data/education.ts   # must return nothing
 ```
 
-**Headshot** — `SITE.headshot` is `null`, so the hero renders initials in a bordered square. To add a photo, drop a square image (roughly 800×800, under 200 KB) in `public/` and set:
+**Headshot** — `SITE.headshot` is `null`, so the hero shows no photo. To add a photo, drop a square image (roughly 800×800, under 200 KB) in `public/` and set:
 
 ```ts
 headshot: { src: "/headshot.jpg", alt: "Koffi Jean-Marie Amedjonekou" },
@@ -94,16 +94,19 @@ No component change is needed. `next/image` serves it from `/_next/image` on the
 
 ## Design system
 
-Raw colour values live on `:root`; `@theme inline` maps them into Tailwind's namespace as `var()` references rather than literal hex. That indirection is load-bearing: because `bg-card` compiles to `var(--surface)`, the `@media print` block repaints the entire site light by redeclaring about ten variables. With literal hex in `@theme`, `/resume` would need a per-class override for every colour on the page.
+Light by default, with a dark mode switch in the top ribbon. The choice is saved in `localStorage` and applied by a small inline script before first paint. The hero, metrics, contact, and footer bands stay dark in both modes.
 
-Two naming caveats, both documented in `globals.css`:
+Raw colour values live on `:root`; `@theme inline` maps them into Tailwind's namespace as `var()` references rather than literal hex. That indirection is load-bearing: `[data-mode="dark"]`, `.band-dark`, and `@media print` each repaint everything inside them by redeclaring variables, so components never need to know which surface they sit on.
 
-- `muted` is a **text** colour, not shadcn's muted surface. Use `text-muted`, never `bg-muted`. Surfaces are `surface` and `surface-2`.
-- `accent` is the **brand** colour, not shadcn's neutral hover surface. The hover surface is `bg-surface-2`. `button.tsx` is adjusted accordingly.
+Naming caveats, all documented in `globals.css`:
 
-There is one accent. `success` and `danger` are semantic only — an earned credential, a form error — and carry no brand meaning. Motion is three CSS keyframes; there is no animation library.
+- `muted` is a **text** colour, not shadcn's muted surface. Use `text-muted`, never `bg-muted`. Surfaces are `surface` and `surface-2`; `band` is the alternating section background.
+- `accent` is orange for **text**, links, and focus rings, darkened on light surfaces to clear AA. `accent-solid` is the button fill. `brand`, the brightest orange, is for decoration and very large text only.
+- `pillar-*` colours are decoration (dots, bars, card edges), never text.
 
-> **Note:** sections own their `ScrollReveal` wrapper rather than being wrapped from `page.tsx`. `ScrollReveal` leaves a non-`none` `transform` on its wrapper, which makes it the containing block for any `position: fixed` descendant — wrapping a whole section breaks fixed-position children such as the contact toast.
+`success` and `danger` are semantic only — an earned credential or sent message, a form error. Motion is CSS keyframes and transitions plus one canvas behind the hero, which stops when it is off screen and draws a single still frame under reduced motion.
+
+> **Note:** sections own their `ScrollReveal` wrapper rather than being wrapped from `page.tsx`. `ScrollReveal` puts a `transform` on its wrapper while it animates, which makes it the containing block for any `position: fixed` descendant — wrapping a whole section breaks fixed-position children such as the contact toast.
 
 ## Security
 
@@ -120,7 +123,7 @@ The site is static and takes no user input beyond the contact form, but the head
 
 `script-src` allows `'unsafe-inline'`, a deliberate tradeoff: the App Router inlines the RSC flight payload into every prerendered page, and the nonce-based alternative requires middleware that would opt every route out of static generation. `object-src 'none'` and `base-uri 'self'` blunt the impact.
 
-Contact form input is never rendered back as HTML — React escapes all JSX. There is exactly one `dangerouslySetInnerHTML` in the codebase, in `layout.tsx`, and it serialises a static JSON-LD object built from the data layer with `<` escaped. No user input reaches it.
+Contact form input is never rendered back as HTML — React escapes all JSX. There are two `dangerouslySetInnerHTML` uses, both in `layout.tsx`: a constant script that applies the saved theme, and a static JSON-LD object built from the data layer with `<` escaped. No user input reaches either.
 
 ## Configuration
 
@@ -134,9 +137,10 @@ Verified in a browser, not assumed:
 
 - Skip-to-content link, landmark roles, and every section labelled
 - Tab order runs skip link → nav → CTAs → cards → form, with no traps
-- The collapsed mobile menu is `inert`, so its links stay out of the tab order
+- The collapsed mobile menu is `hidden`, so its links stay out of the tab order
 - All animation is disabled under `prefers-reduced-motion: reduce`, and `ScrollReveal` reveals content immediately rather than leaving it at `opacity: 0`
 - Form errors are wired with `aria-invalid` and `aria-describedby`, and focus moves to the first invalid field
-- Skill pips are `aria-hidden`; the tier word carries the meaning
-- Every text/background pair clears WCAG AA, and most clear AAA
+- Domain tabs follow the ARIA tabs pattern: one tab stop, then arrow keys, Home, and End
+- Skill bars are `aria-hidden`; the tier word carries the meaning
+- Every text/background pair clears WCAG AA in both light and dark mode
 - No horizontal scroll at 390px

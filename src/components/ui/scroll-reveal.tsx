@@ -4,37 +4,18 @@ import type { ReactNode } from "react";
 
 import { useScrollReveal } from "@/lib/hooks/use-scroll-reveal";
 
-interface ScrollRevealProps {
-  children: ReactNode;
-  className?: string;
-  /** Stagger delay in ms */
-  delay?: number;
-  /** Intersection threshold 0-1 */
-  threshold?: number;
-  /** CSS animation class to apply on reveal */
-  animation?: string;
-}
-
-/**
- * Wraps content so it rises, scales and fades in with a spring the first time
- * it scrolls into view. The observer lives in `useScrollReveal`; this is the
- * markup half.
- */
+/** Fades content up the first time it scrolls into view. */
 export function ScrollReveal({
   children,
   className = "",
-  delay = 0,
-  threshold = 0.15,
-  animation = "animate-reveal-spring",
-}: ScrollRevealProps) {
-  const ref = useScrollReveal<HTMLDivElement>({ threshold });
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const ref = useScrollReveal<HTMLDivElement>({ threshold: 0.05 });
 
   return (
-    <div
-      ref={ref}
-      className={`scroll-reveal ${animation} ${className}`}
-      style={{ animationDelay: `${delay}ms` }}
-    >
+    <div ref={ref} className={`scroll-reveal ${className}`}>
       {children}
     </div>
   );

@@ -5,97 +5,135 @@ import { ArrowRight, FileText } from "lucide-react";
 import { HeroBackground } from "@/components/sections/hero-background";
 import { Button } from "@/components/ui/button";
 import { Headshot } from "@/components/ui/headshot";
-import { Magnetic } from "@/components/ui/magnetic";
 import { SocialLinks } from "@/components/ui/social-links";
+import { BUILDING } from "@/data/building";
+import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/lib/site";
 
-/**
- * Position in the entrance sequence. `.animate-reveal-in` turns this into an
- * animation delay, so the order is stated once here rather than as a column of
- * hand-typed milliseconds.
- */
+/** Position in the entrance sequence; `.animate-reveal-in` turns it into a delay. */
 const step = (index: number) => ({ "--i": index }) as CSSProperties;
 
-/**
- * A Server Component. The staggered entrance is pure CSS, so the only client
- * code in the hero is the two leaves that genuinely need the browser: the
- * canvas background and the magnetic CTA wrapper.
- */
+/** Three cards along the bottom of the hero: the lead case study, then two builds. */
+function spotlights() {
+  const lead = PROJECTS.find((project) => project.featured) ?? PROJECTS[0];
+  const [lab, product] = BUILDING;
+  return [
+    {
+      label: lead.category,
+      title: lead.title,
+      text: lead.outcome,
+      href: `/work/${lead.slug}`,
+      edge: "border-t-pillar-blue",
+    },
+    {
+      label: "Self-hosted",
+      title: lab.name,
+      text: lab.description,
+      href: "/#work",
+      edge: "border-t-pillar-green",
+    },
+    {
+      label: "Product",
+      title: product.name,
+      text: product.description,
+      href: "/#work",
+      edge: "border-t-pillar-amber",
+    },
+  ];
+}
+
+/** A Server Component: the canvas backdrop is the only client code in the hero. */
 export function Hero() {
   return (
     <section
-      className="relative isolate overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-32 lg:pt-36"
+      className="band-dark relative isolate overflow-hidden"
       aria-labelledby="hero-heading"
     >
       <HeroBackground />
 
-      {/*
-        Deliberately not a 100vh hero. Forcing full-viewport height centred the
-        content and left a dead band under it, and pushed the proof strip below
-        the fold — the two numbers a recruiter most wants early.
-      */}
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 sm:gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
-        <div>
-          <p
-            className="animate-reveal-in font-mono text-xs uppercase tracking-[0.14em] text-accent"
-            style={step(0)}
-          >
-            {SITE.role} · Open to full-time roles
-          </p>
+      <div className="container-page pb-14 pt-12 sm:pb-20 sm:pt-20">
+        <div className="flex flex-col-reverse gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-4xl">
+            <p
+              className="animate-reveal-in inline-flex items-center gap-2.5 rounded-full border border-border bg-white/5 px-3.5 py-1.5 font-mono text-xs"
+              style={step(0)}
+            >
+              <span
+                className="size-2 shrink-0 rounded-full bg-pillar-green"
+                aria-hidden="true"
+              />
+              Open to full-time roles
+            </p>
 
-          <h1
-            id="hero-heading"
-            className="animate-reveal-in mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-6xl"
-            style={step(1)}
-          >
-            {SITE.name}
-          </h1>
+            <h1
+              id="hero-heading"
+              className="animate-reveal-in mt-6 text-4xl font-extrabold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.25rem]"
+              style={step(1)}
+            >
+              {SITE.headline.lead}{" "}
+              <span className="underline decoration-brand decoration-4 underline-offset-8">
+                {SITE.headline.emphasis}
+              </span>
+            </h1>
 
-          <p
-            className="animate-reveal-in mt-5 text-lg text-foreground-2 sm:text-xl"
-            style={step(2)}
-          >
-            {SITE.primaryLine}
-          </p>
+            <div className="animate-reveal-in mt-8 max-w-2xl" style={step(2)}>
+              <p className="text-xl font-bold text-foreground sm:text-2xl">
+                {SITE.name}
+              </p>
+              <p className="mt-2 leading-relaxed sm:text-lg">
+                {SITE.primaryLine}. {SITE.positioning}
+              </p>
+            </div>
 
-          <p
-            className="animate-reveal-in mt-4 max-w-xl leading-relaxed text-muted"
-            style={step(3)}
-          >
-            {SITE.positioning}
-          </p>
-
-          <div
-            className="animate-reveal-in mt-9 flex flex-wrap items-center gap-3"
-            style={step(4)}
-          >
-            <Magnetic>
+            <div
+              className="animate-reveal-in mt-8 flex flex-wrap items-center gap-3"
+              style={step(3)}
+            >
               <Button size="lg" asChild>
                 <Link href="/#work">
                   View work
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
-            </Magnetic>
-            <Button size="lg" variant="outline" asChild>
-              <Link href={SITE.resumeHref}>
-                <FileText aria-hidden="true" />
-                Resume
-              </Link>
-            </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link href={SITE.resumeHref}>
+                  <FileText aria-hidden="true" />
+                  Resume
+                </Link>
+              </Button>
+              <SocialLinks className="sm:ml-2" />
+            </div>
           </div>
-
-          <div className="animate-reveal-in mt-8" style={step(5)}>
-            <SocialLinks />
-          </div>
-        </div>
-
-        <div
-          className="animate-reveal-in order-first lg:order-last"
-          style={step(2)}
-        >
           <Headshot />
         </div>
+
+        <ul
+          className="animate-reveal-in mt-12 grid gap-4 sm:mt-16 md:grid-cols-3"
+          style={step(4)}
+        >
+          {spotlights().map((card) => (
+            <li key={card.title}>
+              <Link
+                href={card.href}
+                className={`card card-lift group block h-full border-t-[3px] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${card.edge}`}
+              >
+                <span className="flex items-center justify-between text-muted">
+                  <span className="eyebrow">{card.label}</span>
+                  <ArrowRight
+                    className="size-4 transition-colors group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="mt-2 block font-bold text-foreground">
+                  {card.title}
+                </span>
+                <span className="mt-1.5 block text-sm leading-relaxed text-muted">
+                  {card.text}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

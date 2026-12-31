@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function WorkNotFound() {
   return (
-    <div className="px-6 pb-24 pt-28">
+    <div className="px-6 pb-24 pt-12 sm:pt-16">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-foreground">
           Case study not found
         </h1>
         <p className="mt-3 text-muted">

@@ -28,6 +28,8 @@ export interface Skill {
 export interface SkillDomain {
   title: string;
   subtitle: string;
+  /** Case study that shows this domain in practice. */
+  caseStudySlug?: string;
   skills: Skill[];
 }
 
@@ -46,6 +48,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
   {
     title: "Defensive Security",
     subtitle: "Detection, response, and hardening",
+    caseStudySlug: "secure-network-design",
     skills: [
       { name: "Threat Detection and Analysis", tier: "Advanced" },
       { name: "Incident Response", tier: "Proficient" },
@@ -57,6 +60,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
   {
     title: "GRC and Compliance",
     subtitle: "Governance, risk, and regulatory",
+    caseStudySlug: "security-audit-compliance",
     skills: [
       { name: "Risk Management", tier: "Advanced" },
       { name: "Compliance Frameworks", tier: "Advanced" },

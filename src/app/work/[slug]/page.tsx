@@ -63,7 +63,7 @@ export default async function WorkPage({
   ] as const;
 
   return (
-    <article className="px-6 pb-24 pt-28">
+    <article className="px-6 pb-24 pt-12 sm:pt-16">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/#work"
@@ -73,10 +73,10 @@ export default async function WorkPage({
           Back to work
         </Link>
 
-        <p className="mt-8 font-mono text-xs uppercase tracking-[0.14em] text-accent">
+        <p className="mt-8 eyebrow text-accent">
           {project.category}
         </p>
-        <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
+        <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.03em] text-foreground sm:text-4xl lg:text-5xl">
           {project.title}
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-foreground-2">
@@ -87,7 +87,7 @@ export default async function WorkPage({
           {project.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-md border border-border bg-card px-2 py-0.5 font-mono text-xs text-muted"
+              className="rounded bg-surface-2 px-2.5 py-0.5 font-mono text-xs text-foreground-2"
             >
               {tag}
             </li>
@@ -96,7 +96,7 @@ export default async function WorkPage({
 
         {body.map(([heading, text]) => (
           <section key={heading} className="mt-12">
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+            <h2 className="text-xl font-bold tracking-[-0.02em] text-foreground">
               {heading}
             </h2>
             <p className="mt-3 leading-relaxed text-foreground-2">{text}</p>
@@ -104,8 +104,8 @@ export default async function WorkPage({
         ))}
 
         {writeup.notes.length > 0 && (
-          <section className="mt-12 rounded-xl border border-border bg-card p-6">
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+          <section className="mt-12 rounded-xl border border-border bg-band p-6">
+            <h2 className="text-xl font-bold tracking-[-0.02em] text-foreground">
               Scope and caveats
             </h2>
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
@@ -140,12 +140,12 @@ export default async function WorkPage({
             className="mt-16 border-t border-border pt-8"
             aria-label="Next case study"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+            <p className="eyebrow text-muted">
               Next case study
             </p>
             <Link
               href={`/work/${next.slug}`}
-              className="mt-1 inline-flex items-center gap-2 rounded py-2 text-lg font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="mt-1 inline-flex items-center gap-2 rounded py-2 text-lg font-bold text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               {next.title}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

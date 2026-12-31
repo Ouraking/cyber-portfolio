@@ -16,6 +16,8 @@ export interface SiteConfig {
   shortName: string;
   initials: string;
   role: string;
+  /** Hero headline. The second part is underlined. */
+  headline: { lead: string; emphasis: string };
   /** One-line specialty statement. Sits directly under the name. */
   primaryLine: string;
   /** One sentence on what the work actually delivers. */
@@ -38,8 +40,7 @@ export interface SiteConfig {
   availability: string;
   /**
    * Set to a real file under public/ once a photo exists. Until then the
-   * Headshot component falls back to initials — a broken image would be worse
-   * than an honest placeholder.
+   * Headshot component renders nothing.
    */
   headshot: SiteHeadshot | null;
 }
@@ -49,6 +50,10 @@ export const SITE: SiteConfig = {
   shortName: "Amedjonekou",
   initials: "KJA",
   role: "Cybersecurity Engineer",
+  headline: {
+    lead: "Zero-trust security. Engineered for scale and",
+    emphasis: "human impact.",
+  },
   primaryLine:
     "Security engineer — identity, cloud, and vulnerability management",
   positioning:
