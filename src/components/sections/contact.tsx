@@ -13,7 +13,7 @@ import {
 
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Button } from "@/components/ui/button";
-import { SocialLinks } from "@/components/ui/social-links";
+import { SectionHeader } from "@/components/ui/section";
 import { SITE } from "@/lib/site";
 
 /**
@@ -37,6 +37,19 @@ import { SITE } from "@/lib/site";
 
 type FieldName = "name" | "email" | "message";
 type FieldErrors = Partial<Record<FieldName, string>>;
+
+/** What the message is about. Sent with it, and named in the email subject. */
+const TRACKS = [
+  {
+    label: "Security role",
+    detail: "Security engineering and SOC analyst positions",
+  },
+  { label: "Partnership", detail: "OuraGrove, EdTech, and youth hackathons" },
+  {
+    label: "Research and speaking",
+    detail: "Conferences, collaboration, and questions",
+  },
+];
 
 /** Deliberately permissive: catches empty or typo'd input without rejecting valid exotic addresses. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -67,13 +80,15 @@ export function ContactSection() {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
+    organization: "",
     message: "",
   });
+  const [track, setTrack] = useState(TRACKS[0].label);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [sending, setSending] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
   const [toastExiting, setToastExiting] = useState(false);
-  const [toastError, setToastError] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -91,9 +106,8 @@ export function ContactSection() {
 
   useEffect(() => clearToastTimers, []);
 
-  const showToast = (isError: boolean) => {
+  const showToast = () => {
     clearToastTimers();
-    setToastError(isError);
     setToastVisible(true);
     setToastExiting(false);
     toastTimers.current.push(setTimeout(() => setToastExiting(true), 3500));
@@ -101,16 +115,15 @@ export function ContactSection() {
       setTimeout(() => {
         setToastVisible(false);
         setToastExiting(false);
-        setToastError(false);
       }, 3800)
     );
   };
 
   /** Clear a field's error as soon as the user starts correcting it. */
-  const updateField = (field: FieldName, value: string) => {
+  const updateField = (field: FieldName | "organization", value: string) => {
     setFormState((s) => ({ ...s, [field]: value }));
     setErrors((prev) => {
-      if (!prev[field]) return prev;
+      if (field === "organization" || !prev[field]) return prev;
       const next = { ...prev };
       delete next[field];
       return next;
@@ -134,6 +147,7 @@ export function ContactSection() {
     }
 
     setErrors({});
+    setSendFailed(false);
     setSending(true);
 
     try {
@@ -148,8 +162,10 @@ export function ContactSection() {
           body: JSON.stringify({
             name: formState.name.trim(),
             email: formState.email.trim(),
+            organization: formState.organization.trim(),
+            topic: track,
             message: formState.message.trim(),
-            _subject: `Portfolio contact — ${formState.name.trim()}`,
+            _subject: `Portfolio contact (${track}) — ${formState.name.trim()}`,
             _captcha: "false",
             _template: "table",
           }),
@@ -157,36 +173,38 @@ export function ContactSection() {
       );
 
       if (response.ok) {
-        showToast(false);
-        setFormState({ name: "", email: "", message: "" });
+        showToast();
+        setFormState({ name: "", email: "", organization: "", message: "" });
       } else {
-        showToast(true);
+        setSendFailed(true);
       }
     } catch {
-      showToast(true);
+      setSendFailed(true);
     } finally {
       setSending(false);
     }
   };
 
-  const fieldClasses = (field: FieldName) =>
-    `input-glow w-full rounded-lg border bg-background/60 px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:outline-none ${
-      errors[field]
-        ? "border-danger/50"
-        : "border-white/10 hover:border-white/20"
+  const fieldClasses = (field?: FieldName) =>
+    `w-full rounded-lg border bg-background px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent sm:text-sm ${
+      field && errors[field] ? "border-danger" : "border-border-strong"
     }`;
 
   const errorClasses =
     "mt-1.5 flex items-center gap-1.5 text-xs text-danger";
 
   const details = [
-    { icon: Mail, label: "Email", value: SITE.email },
+    { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
     { icon: MapPin, label: "Location", value: SITE.location },
     { icon: CircleDot, label: "Availability", value: SITE.availability },
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-heading">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="band-dark border-t-4 border-t-brand"
+    >
       {/*
         NOTE: the toast at the bottom of this file is intentionally rendered
         outside the ScrollReveal below. ScrollReveal's animation leaves a
@@ -195,50 +213,70 @@ export function ContactSection() {
         anchor to the section instead of the viewport.
       */}
       <ScrollReveal>
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-          <div className="mb-10 max-w-2xl sm:mb-12">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-              Contact
-            </p>
-            <h2
-              id="contact-heading"
-              className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-            >
-              Get in touch
-            </h2>
-            <p className="mt-3 leading-relaxed text-muted">
-              Whether you have a role, a question, or just want to talk
-              security, I&apos;d like to hear from you.
-            </p>
-          </div>
+        <div className="container-page py-16 sm:py-24">
+          <div className="grid items-start gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <SectionHeader
+                eyebrow="Contact"
+                title="Ready to build resilient security together?"
+                titleId="contact-heading"
+                description="Whether you have a role, a question, or just want to talk security, I'd like to hear from you."
+              />
 
-          <div className="grid items-start gap-10 lg:grid-cols-2">
-            <div>
-              <dl className="space-y-4">
-                {details.map(({ icon: Icon, label, value }) => (
-                  <div
+              <fieldset className="mt-8 space-y-2.5">
+                <legend className="mb-3 text-sm font-medium text-foreground">
+                  What is this about?
+                </legend>
+                {TRACKS.map(({ label, detail }) => (
+                  <label
                     key={label}
-                    className="glass-1 flex items-start gap-4 rounded-lg p-4"
+                    className="block cursor-pointer rounded-xl border border-border bg-surface p-4 transition-colors hover:border-border-strong has-checked:border-brand has-checked:bg-surface-2 has-focus-visible:ring-2 has-focus-visible:ring-accent"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-2">
-                      <Icon className="h-5 w-5 text-accent" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <dt className="text-sm font-medium text-foreground">
-                        {label}
-                      </dt>
-                      <dd className="text-sm text-muted">{value}</dd>
-                    </div>
+                    <input
+                      type="radio"
+                      name="track"
+                      value={label}
+                      checked={track === label}
+                      onChange={() => setTrack(label)}
+                      className="sr-only"
+                    />
+                    <span className="block text-sm font-bold text-foreground">
+                      {label}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-muted">
+                      {detail}
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+
+              <dl className="mt-8 space-y-3 text-sm">
+                {details.map(({ icon: Icon, label, value, href }) => (
+                  <div key={label} className="flex items-center gap-3">
+                    <dt>
+                      <Icon className="size-4 text-accent" aria-hidden="true" />
+                      <span className="sr-only">{label}</span>
+                    </dt>
+                    <dd>
+                      {href ? (
+                        <a
+                          href={href}
+                          className="inline-block rounded py-1 text-foreground underline underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          {value}
+                        </a>
+                      ) : (
+                        value
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>
-
-              <SocialLinks className="mt-6" />
             </div>
 
             <form
               onSubmit={handleSubmit}
-              className="glass-2 space-y-5 rounded-xl p-6"
+              className="card space-y-5 rounded-2xl p-6 sm:p-8 lg:col-span-7"
               noValidate
             >
               <div>
@@ -301,6 +339,23 @@ export function ContactSection() {
 
               <div>
                 <label
+                  htmlFor="contact-organization"
+                  className="mb-1.5 block text-sm font-medium text-foreground"
+                >
+                  Organization <span className="text-muted">(optional)</span>
+                </label>
+                <input
+                  id="contact-organization"
+                  type="text"
+                  autoComplete="organization"
+                  value={formState.organization}
+                  onChange={(e) => updateField("organization", e.target.value)}
+                  className={fieldClasses()}
+                />
+              </div>
+
+              <div>
+                <label
                   htmlFor="contact-message"
                   className="mb-1.5 block text-sm font-medium text-foreground"
                 >
@@ -328,48 +383,62 @@ export function ContactSection() {
                 )}
               </div>
 
-              <Button type="submit" disabled={sending} className="w-full">
-                {sending ? (
-                  <>
-                    <Loader2 className="animate-spin" aria-hidden="true" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send aria-hidden="true" />
-                    Send message
-                  </>
-                )}
-              </Button>
+              <div>
+                <Button type="submit" size="lg" disabled={sending} className="w-full">
+                  {sending ? (
+                    <>
+                      <Loader2 className="animate-spin" aria-hidden="true" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send aria-hidden="true" />
+                      Send message
+                    </>
+                  )}
+                </Button>
+
+                {/*
+                  A failure stays put, next to the button, with another way to
+                  reach me. A toast would vanish before it could be acted on.
+                */}
+                <div role="alert">
+                  {sendFailed && (
+                    <p className="mt-4 text-sm leading-relaxed text-danger">
+                      Your message didn&apos;t send. Try again, or email{" "}
+                      <a
+                        href={`mailto:${SITE.email}`}
+                        className="rounded underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        {SITE.email}
+                      </a>
+                      .
+                    </p>
+                  )}
+                </div>
+              </div>
             </form>
           </div>
         </div>
       </ScrollReveal>
 
-      {/* Toast — outside ScrollReveal so `fixed` resolves against the viewport. */}
-      {toastVisible && (
-        <div
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-lg border bg-card px-4 py-3 text-sm font-medium shadow-lg ${
-            toastError
-              ? "border-danger/30 text-danger"
-              : "border-success/30 text-success"
-          } ${toastExiting ? "animate-toast-out" : "animate-toast-in"}`}
-          role="status"
-          aria-live="polite"
-        >
-          {toastError ? (
-            <>
-              <AlertCircle className="h-4 w-4" aria-hidden="true" />
-              Failed to send — please try again
-            </>
-          ) : (
-            <>
-              <Check className="h-4 w-4" aria-hidden="true" />
-              Message sent
-            </>
-          )}
-        </div>
-      )}
+      {/*
+        Outside ScrollReveal so `fixed` resolves against the viewport. The live
+        region is always mounted: one inserted together with its text is not
+        reliably announced.
+      */}
+      <div role="status" className="fixed bottom-6 right-6 z-50">
+        {toastVisible && (
+          <div
+            className={`flex items-center gap-2 rounded-lg border border-success/30 bg-card px-4 py-3 text-sm font-medium text-success shadow-lg ${
+              toastExiting ? "animate-toast-out" : "animate-toast-in"
+            }`}
+          >
+            <Check className="h-4 w-4" aria-hidden="true" />
+            Message sent
+          </div>
+        )}
+      </div>
     </section>
   );
 }

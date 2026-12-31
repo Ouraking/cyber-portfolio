@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 function Heading({ children }: { children: string }) {
   return (
-    <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+    <h2 className="eyebrow text-muted">
       {children}
     </h2>
   );
@@ -42,7 +42,7 @@ export default function ResumePage() {
   const upcoming = upcomingCertifications();
 
   return (
-    <article className="px-6 pb-24 pt-28 print:pt-0">
+    <article className="px-6 pb-24 pt-12 sm:pt-16 print:pt-0">
       <div className="mx-auto max-w-3xl">
         <div className="print:hidden">
           <PrintButton />
@@ -58,7 +58,7 @@ export default function ResumePage() {
         )}
 
         <header className="mt-8 print:mt-0">
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-4xl">
             {SITE.name}
           </h1>
           <p className="mt-2 text-foreground-2">{SITE.primaryLine}</p>
