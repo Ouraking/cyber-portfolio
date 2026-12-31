@@ -14,7 +14,12 @@ import { SITE } from "@/lib/site";
  * `img-src 'self'` in next.config.ts already covers it.
  */
 export function Headshot() {
-  const size = "size-44 sm:size-56 lg:size-72";
+  // The monogram only repeats the name beside it, so on small screens it stays
+  // small enough to keep the name and buttons above the fold. A real photo
+  // earns more room.
+  const size = SITE.headshot
+    ? "size-44 sm:size-56 lg:size-72"
+    : "size-20 sm:size-28 lg:size-72";
   // The ring's 2px padding sits inside this radius, so the inner radius is
   // 2px smaller to keep the gradient band an even thickness at the corners.
   const ring = "gradient-ring rounded-2xl";
@@ -28,7 +33,7 @@ export function Headshot() {
           aria-label={`${SITE.name} — photo coming soon`}
           className={`${inner} flex size-full items-center justify-center bg-surface`}
         >
-          <span className="font-mono text-3xl tracking-[0.1em] text-muted sm:text-4xl">
+          <span className="font-mono text-xl tracking-[0.1em] text-muted sm:text-2xl lg:text-4xl">
             {SITE.initials}
           </span>
         </div>

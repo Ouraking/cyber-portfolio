@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 function Heading({ children }: { children: string }) {
   return (
-    <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+    <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
       {children}
     </h2>
   );

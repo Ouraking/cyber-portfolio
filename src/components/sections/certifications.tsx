@@ -32,7 +32,7 @@ export function CertificationsSection() {
       <div className="grid gap-5 md:grid-cols-2">
         {groups.map((group, index) => (
           <ScrollReveal key={group.label} delay={index * 60}>
-            <div className="h-full rounded-xl border border-border bg-card p-5">
+            <div className="glass-1 h-full rounded-xl p-5">
               <h3 className="text-sm font-medium text-foreground">
                 {group.label}
               </h3>
@@ -54,7 +54,7 @@ export function CertificationsSection() {
         ))}
       </div>
 
-      <h3 className="mt-10 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+      <h3 className="mt-10 font-mono text-xs uppercase tracking-[0.14em] text-muted">
         In progress and next
       </h3>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -63,7 +63,7 @@ export function CertificationsSection() {
           const Icon = inProgress ? Target : Circle;
           return (
             <ScrollReveal key={cert.name} delay={index * 80}>
-              <div className="flex h-full gap-4 rounded-xl border border-border bg-card p-5">
+              <div className="glass-1 flex h-full gap-4 rounded-xl p-5">
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
                     inProgress
@@ -79,7 +79,7 @@ export function CertificationsSection() {
                       {cert.name}
                     </h4>
                     <span
-                      className={`rounded-full border px-2 py-0.5 font-mono text-[11px] ${
+                      className={`rounded-full border px-2 py-0.5 font-mono text-xs ${
                         inProgress
                           ? "border-accent/30 text-accent"
                           : "border-border text-muted"

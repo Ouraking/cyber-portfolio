@@ -59,7 +59,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="mb-10 max-w-2xl sm:mb-12">
-      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+      <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
         {eyebrow}
       </p>
       <h2

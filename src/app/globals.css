@@ -178,10 +178,15 @@ body {
 html {
   scroll-behavior: smooth;
   /*
-   * The navbar is fixed at 5rem. Without this, an in-page anchor scrolls the
+   * The navbar is fixed at 4rem, 5rem from lg up. Without this, an in-page anchor scrolls the
    * heading to y=0 and the navbar covers it.
    */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem;
+}
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
 }
 
 /*
@@ -593,6 +598,20 @@ body::before {
     transform: none !important;
   }
   /* Bars show their final state immediately. */
+  .skill-bar-fill {
+    width: calc(var(--fill, 1) * 100%);
+  }
+}
+
+/* ============================================
+   NO JAVASCRIPT
+   ScrollReveal needs JS to un-hide its content. Without it, show everything.
+   ============================================ */
+@media (scripting: none) {
+  .scroll-reveal {
+    opacity: 1;
+    animation: none;
+  }
   .skill-bar-fill {
     width: calc(var(--fill, 1) * 100%);
   }

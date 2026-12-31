@@ -24,7 +24,7 @@ const step = (index: number) => ({ "--i": index }) as CSSProperties;
 export function Hero() {
   return (
     <section
-      className="relative isolate overflow-hidden px-6 pb-20 pt-32 sm:pt-36"
+      className="relative isolate overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-32 lg:pt-36"
       aria-labelledby="hero-heading"
     >
       <HeroBackground />
@@ -34,10 +34,10 @@ export function Hero() {
         content and left a dead band under it, and pushed the proof strip below
         the fold — the two numbers a recruiter most wants early.
       */}
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 sm:gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
           <p
-            className="animate-reveal-in font-mono text-[11px] uppercase tracking-[0.14em] text-accent"
+            className="animate-reveal-in font-mono text-xs uppercase tracking-[0.14em] text-accent"
             style={step(0)}
           >
             {SITE.role} · Open to full-time roles

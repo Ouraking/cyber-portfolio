@@ -97,7 +97,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${plusJakarta.variable} bg-background text-foreground-2 antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${plusJakarta.variable} flex min-h-dvh flex-col bg-background text-foreground-2 antialiased print:block`}
       >
         {/* Skip-to-content link for keyboard and screen reader users (WCAG 2.4.1) */}
         <a
@@ -110,7 +110,7 @@ export default function RootLayout({
         <div className="print:hidden">
           <Navbar />
         </div>
-        <main id="main-content">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <div className="print:hidden">
           <Footer />
         </div>

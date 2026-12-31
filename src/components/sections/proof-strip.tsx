@@ -28,12 +28,12 @@ export function ProofStrip() {
   ];
 
   return (
-    <section aria-label="Credentials at a glance" className="px-6">
+    <section aria-label="Credentials at a glance">
       <ScrollReveal>
-        <div className="mx-auto max-w-6xl">
-          <ul className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
+        <div className="mx-auto max-w-6xl px-6">
+          <ul className="grid grid-cols-2 gap-x-6 divide-border py-3 sm:gap-x-0 sm:py-0 sm:grid-cols-4 sm:divide-x">
             {proof.map((item) => (
-              <li key={item.label} className="px-5 py-7 sm:px-6">
+              <li key={item.label} className="py-4 sm:px-6 sm:py-7 sm:first:pl-0 sm:last:pr-0">
                 <p className="font-mono text-2xl tracking-tight text-foreground">
                   {item.value}
                 </p>

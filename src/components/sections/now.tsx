@@ -26,7 +26,7 @@ export function NowSection() {
               key={item.label}
               className="grid gap-2 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6"
             >
-              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:pt-1">
+              <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted sm:pt-1">
                 {item.label}
               </dt>
               <dd className="max-w-2xl leading-relaxed text-foreground-2">

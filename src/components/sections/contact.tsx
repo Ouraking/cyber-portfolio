@@ -73,7 +73,7 @@ export function ContactSection() {
   const [sending, setSending] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
   const [toastExiting, setToastExiting] = useState(false);
-  const [toastError, setToastError] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -91,9 +91,8 @@ export function ContactSection() {
 
   useEffect(() => clearToastTimers, []);
 
-  const showToast = (isError: boolean) => {
+  const showToast = () => {
     clearToastTimers();
-    setToastError(isError);
     setToastVisible(true);
     setToastExiting(false);
     toastTimers.current.push(setTimeout(() => setToastExiting(true), 3500));
@@ -101,7 +100,6 @@ export function ContactSection() {
       setTimeout(() => {
         setToastVisible(false);
         setToastExiting(false);
-        setToastError(false);
       }, 3800)
     );
   };
@@ -134,6 +132,7 @@ export function ContactSection() {
     }
 
     setErrors({});
+    setSendFailed(false);
     setSending(true);
 
     try {
@@ -157,20 +156,20 @@ export function ContactSection() {
       );
 
       if (response.ok) {
-        showToast(false);
+        showToast();
         setFormState({ name: "", email: "", message: "" });
       } else {
-        showToast(true);
+        setSendFailed(true);
       }
     } catch {
-      showToast(true);
+      setSendFailed(true);
     } finally {
       setSending(false);
     }
   };
 
   const fieldClasses = (field: FieldName) =>
-    `input-glow w-full rounded-lg border bg-background/60 px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:outline-none ${
+    `input-glow w-full rounded-lg border bg-background/60 px-4 py-2.5 text-base text-foreground placeholder:text-muted/80 sm:text-sm focus:outline-none ${
       errors[field]
         ? "border-danger/50"
         : "border-white/10 hover:border-white/20"
@@ -180,7 +179,7 @@ export function ContactSection() {
     "mt-1.5 flex items-center gap-1.5 text-xs text-danger";
 
   const details = [
-    { icon: Mail, label: "Email", value: SITE.email },
+    { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
     { icon: MapPin, label: "Location", value: SITE.location },
     { icon: CircleDot, label: "Availability", value: SITE.availability },
   ];
@@ -197,7 +196,7 @@ export function ContactSection() {
       <ScrollReveal>
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
           <div className="mb-10 max-w-2xl sm:mb-12">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
               Contact
             </p>
             <h2
@@ -215,7 +214,7 @@ export function ContactSection() {
           <div className="grid items-start gap-10 lg:grid-cols-2">
             <div>
               <dl className="space-y-4">
-                {details.map(({ icon: Icon, label, value }) => (
+                {details.map(({ icon: Icon, label, value, href }) => (
                   <div
                     key={label}
                     className="glass-1 flex items-start gap-4 rounded-lg p-4"
@@ -227,7 +226,18 @@ export function ContactSection() {
                       <dt className="text-sm font-medium text-foreground">
                         {label}
                       </dt>
-                      <dd className="text-sm text-muted">{value}</dd>
+                      <dd className="text-sm text-muted">
+                        {href ? (
+                          <a
+                            href={href}
+                            className="inline-block rounded py-0.5 text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            {value}
+                          </a>
+                        ) : (
+                          value
+                        )}
+                      </dd>
                     </div>
                   </div>
                 ))}
@@ -328,48 +338,62 @@ export function ContactSection() {
                 )}
               </div>
 
-              <Button type="submit" disabled={sending} className="w-full">
-                {sending ? (
-                  <>
-                    <Loader2 className="animate-spin" aria-hidden="true" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send aria-hidden="true" />
-                    Send message
-                  </>
-                )}
-              </Button>
+              <div>
+                <Button type="submit" size="lg" disabled={sending} className="w-full">
+                  {sending ? (
+                    <>
+                      <Loader2 className="animate-spin" aria-hidden="true" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send aria-hidden="true" />
+                      Send message
+                    </>
+                  )}
+                </Button>
+
+                {/*
+                  A failure stays put, next to the button, with another way to
+                  reach me. A toast would vanish before it could be acted on.
+                */}
+                <div role="alert">
+                  {sendFailed && (
+                    <p className="mt-4 text-sm leading-relaxed text-danger">
+                      Your message didn&apos;t send. Try again, or email{" "}
+                      <a
+                        href={`mailto:${SITE.email}`}
+                        className="rounded underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        {SITE.email}
+                      </a>
+                      .
+                    </p>
+                  )}
+                </div>
+              </div>
             </form>
           </div>
         </div>
       </ScrollReveal>
 
-      {/* Toast — outside ScrollReveal so `fixed` resolves against the viewport. */}
-      {toastVisible && (
-        <div
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-lg border bg-card px-4 py-3 text-sm font-medium shadow-lg ${
-            toastError
-              ? "border-danger/30 text-danger"
-              : "border-success/30 text-success"
-          } ${toastExiting ? "animate-toast-out" : "animate-toast-in"}`}
-          role="status"
-          aria-live="polite"
-        >
-          {toastError ? (
-            <>
-              <AlertCircle className="h-4 w-4" aria-hidden="true" />
-              Failed to send — please try again
-            </>
-          ) : (
-            <>
-              <Check className="h-4 w-4" aria-hidden="true" />
-              Message sent
-            </>
-          )}
-        </div>
-      )}
+      {/*
+        Outside ScrollReveal so `fixed` resolves against the viewport. The live
+        region is always mounted: one inserted together with its text is not
+        reliably announced.
+      */}
+      <div role="status" className="fixed bottom-6 right-6 z-50">
+        {toastVisible && (
+          <div
+            className={`flex items-center gap-2 rounded-lg border border-success/30 bg-card px-4 py-3 text-sm font-medium text-success shadow-lg ${
+              toastExiting ? "animate-toast-out" : "animate-toast-in"
+            }`}
+          >
+            <Check className="h-4 w-4" aria-hidden="true" />
+            Message sent
+          </div>
+        )}
+      </div>
     </section>
   );
 }

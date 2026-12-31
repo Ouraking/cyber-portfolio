@@ -35,12 +35,15 @@ function ProjectCard({
       ] as const);
 
   return (
-    <TiltCard className={`h-full ${featured ? "border-l-2 border-l-accent" : ""}`}>
+    <TiltCard
+      className={`h-full ${featured ? "border-l-2 border-l-accent" : ""}`}
+      maxTilt={featured ? 2 : undefined}
+    >
       <article className="flex h-full flex-col">
         <div className="flex items-start justify-between gap-3">
           <div>
             {featured && (
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+              <p className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-accent">
                 Featured
               </p>
             )}
@@ -53,7 +56,7 @@ function ProjectCard({
               </Link>
             </h3>
           </div>
-          <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted">
+          <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-xs text-muted">
             {project.category}
           </span>
         </div>
@@ -61,7 +64,7 @@ function ProjectCard({
         <dl className="mt-5 space-y-4 text-sm leading-relaxed">
           {detail.map(([term, value]) => (
             <div key={term}>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
                 {term}
               </dt>
               <dd
@@ -81,20 +84,20 @@ function ProjectCard({
           {project.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted"
+              className="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted"
             >
               {tag}
             </li>
           ))}
         </ul>
 
-        <div className="mt-auto flex flex-wrap gap-5 pt-6">
+        <div className="mt-auto flex flex-wrap gap-x-6 pt-4">
           <Link
             href={`/work/${project.slug}`}
-            className="inline-flex items-center gap-1.5 rounded text-xs font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+            className="inline-flex items-center gap-1.5 rounded py-2.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           >
             Case study
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="sr-only">for {project.title}</span>
           </Link>
           {project.repoUrl && (
@@ -102,9 +105,9 @@ function ProjectCard({
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded text-xs font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              className="inline-flex items-center gap-1.5 rounded py-2.5 text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
             >
-              <GitBranch className="h-3 w-3" aria-hidden="true" />
+              <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
               Repository
               <span className="sr-only">for {project.title}</span>
             </a>
@@ -128,8 +131,9 @@ export function WorkSection() {
         description="Applied security engineering across identity, cloud, network, and governance. Method and outcome, not exploit detail."
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <ScrollReveal className="sm:col-span-2">
+      {/* The three below the featured card go one-up, then three-up: never two plus an orphan. */}
+      <div className="grid gap-5 lg:grid-cols-3">
+        <ScrollReveal className="lg:col-span-3">
           <ProjectCard project={featured} featured />
         </ScrollReveal>
         {rest.map((project, index) => (
@@ -144,10 +148,10 @@ export function WorkSection() {
         range for a security reader, not a second headline. See
         data/building.ts for what may and may not be claimed here.
       */}
-      <h3 className="mt-14 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+      <h3 className="mt-14 font-mono text-xs uppercase tracking-[0.14em] text-muted">
         Also building
       </h3>
-      <div className="mt-4 grid gap-5 sm:grid-cols-3">
+      <div className="mt-4 grid gap-5 md:grid-cols-3">
         {BUILDING.map((item, index) => (
           <ScrollReveal key={item.name} delay={index * 80}>
             <TiltCard className="h-full">
@@ -172,7 +176,7 @@ export function WorkSection() {
                 {item.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted"
+                    className="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted"
                   >
                     {tag}
                   </li>

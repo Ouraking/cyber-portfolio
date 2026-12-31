@@ -27,9 +27,14 @@ function DomainCard({ domain }: { domain: SkillDomain }) {
           const fill = TIER_RANK[skill.tier] / TOP_RANK;
           return (
             <li key={skill.name}>
-              <span className="text-sm text-foreground-2">{skill.name}</span>
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-sm text-foreground-2">{skill.name}</span>
+                <span className="shrink-0 text-xs text-muted">
+                  {skill.tier}
+                </span>
+              </div>
               {/*
-                The bar is decorative. The tier word below carries the
+                The bar is decorative. The tier word above carries the
                 meaning, so a screen reader announces "Advanced" rather than
                 trying to interpret a graphic.
               */}
@@ -47,9 +52,6 @@ function DomainCard({ domain }: { domain: SkillDomain }) {
                   }
                 />
               </div>
-              <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                {skill.tier}
-              </span>
             </li>
           );
         })}

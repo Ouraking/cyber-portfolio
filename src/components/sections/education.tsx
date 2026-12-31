@@ -74,7 +74,7 @@ export function EducationSection() {
               {entry.caseStudySlug && (
                 <Link
                   href={`/work/${entry.caseStudySlug}`}
-                  className="mt-5 inline-flex rounded text-xs font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                  className="mt-3 inline-flex rounded py-2.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                 >
                   Read the capstone case study
                 </Link>
@@ -91,7 +91,7 @@ export function EducationSection() {
       <ScrollReveal delay={EDUCATION.length * 80}>
         <div className="mt-12 grid gap-8 sm:grid-cols-[auto_1fr] sm:gap-12">
           <div>
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
               Memberships
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export function EducationSection() {
           </div>
 
           <div>
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
               Community
             </h3>
             <dl className="mt-3 space-y-2.5 text-sm">

@@ -13,11 +13,14 @@ import { useTilt } from "@/lib/hooks/use-tilt";
 export function TiltCard({
   children,
   className,
+  maxTilt,
 }: {
   children: ReactNode;
   className?: string;
+  /** Degrees at the card edge. Lower it for wide cards, whose edges travel further. */
+  maxTilt?: number;
 }) {
-  const ref = useTilt<HTMLDivElement>();
+  const ref = useTilt<HTMLDivElement>({ maxTilt });
 
   return (
     <div ref={ref} className={cn("tilt-card glass-1 rounded-xl p-6", className)}>
