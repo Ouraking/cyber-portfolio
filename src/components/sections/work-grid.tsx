@@ -22,7 +22,7 @@ const PROJECT_EDGES = [
   "border-t-pillar-blue",
   "border-t-pillar-cyan",
   "border-t-pillar-violet",
-  "border-t-pillar-orange",
+  "border-t-pillar-blue",
 ];
 const BUILDING_EDGES = ["border-t-pillar-green", "border-t-pillar-amber"];
 

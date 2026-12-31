@@ -17,11 +17,12 @@ export const OG_ALT = `${SITE.name} — ${SITE.role}`;
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-// Mirrors the .band-dark tokens in globals.css.
+// Mirrors --brand and the .band-dark tokens in globals.css.
 const BACKGROUND = "#0d0e10";
 const FOREGROUND = "#f8fafc";
 const MUTED = "#94a3b8";
-const ACCENT = "#fa582d";
+const BRAND = "#0073e6";
+const ACCENT = "#4da3ff";
 
 export function OgCard() {
   return (
@@ -41,7 +42,7 @@ export function OgCard() {
           display: "flex",
           height: "3px",
           width: "72px",
-          background: ACCENT,
+          background: BRAND,
           marginBottom: "44px",
         }}
       />
