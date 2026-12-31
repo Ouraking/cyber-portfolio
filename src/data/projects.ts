@@ -56,14 +56,14 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/Ouraking/zero-trust-architecture-phase1",
     writeup: {
       context:
-        "The capstone scoped a centralized Identity and Access Management solution for a university environment of 40,000+ students. The constraint was Zero Trust — never trust, continuously verify — rather than a perimeter model, with alignment to NIST CSF 2.0, ISO/IEC 27001:2022, and NIST SP 800-207.",
+        "The capstone scoped a centralized Identity and Access Management solution for a university environment of 40,000+ students. The constraint was Zero Trust (never trust, continuously verify) rather than a perimeter model, with alignment to NIST CSF 2.0, ISO/IEC 27001:2022, and NIST SP 800-207.",
       approach:
         "Microsoft Entra ID was the identity plane. I deployed 25 simulated identities to exercise join, group, and privilege paths, then configured four Conditional Access policies that required MFA before access. A PowerShell bulk-provisioning template covered the path from the lab set to a full-scale rollout so the design was not stuck at a handful of test users.",
       outcome:
-        "Every Conditional Access policy evaluated as expected across the test scenarios — 100% enforcement, zero failures. The published repository holds the architecture notes, policy intent, and provisioning template.",
+        "Every Conditional Access policy evaluated as expected across the test scenarios: 100% enforcement, zero failures. The published repository holds the architecture notes, policy intent, and provisioning template.",
       notes: [
         "Validation used simulated identities, not production student accounts.",
-        "Findings are described as control categories and policy outcomes — no tenant identifiers or exploit detail.",
+        "Findings are described as control categories and policy outcomes, with no tenant identifiers or exploit detail.",
         "The work is a design-and-validate capstone, not an engagement report.",
       ],
     },
@@ -89,7 +89,7 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/Ouraking/secure-network-design",
     writeup: {
       context:
-        "The brief was a merged network for a financial-medical company acquisition. Three regulatory regimes applied at once — PCI-DSS, HIPAA, and GLBA — and the design had to fit a $50K budget rather than a greenfield spend.",
+        "The brief was a merged network for a financial-medical company acquisition. Three regulatory regimes applied at once (PCI-DSS, HIPAA, and GLBA), and the design had to fit a $50K budget rather than a greenfield spend.",
       approach:
         "I started with vulnerability assessment of the as-is estate, then replaced end-of-life infrastructure instead of wrapping it. Servers moved to Microsoft Azure. The target state used Zero Trust and defense-in-depth, with Fortinet in the control path, so no single perimeter device was the whole story.",
       outcome:
@@ -121,9 +121,9 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/Ouraking/azure-cloud-security-project",
     writeup: {
       context:
-        "A shipping company was moving off on-premises infrastructure onto Azure IaaS. The risk in that kind of migration is that identity, key management, and backup controls quietly get weaker in transit — the lift-and-shift works, and the posture is worse than it was. The brief treated insider-threat scenarios as first-class, with the design mapped to FISMA, PCI-DSS, and NIST SP 800-53.",
+        "A shipping company was moving off on-premises infrastructure onto Azure IaaS. The risk in that kind of migration is that identity, key management, and backup controls quietly get weaker in transit: the lift-and-shift works, and the posture is worse than it was. The brief treated insider-threat scenarios as first-class, with the design mapped to FISMA, PCI-DSS, and NIST SP 800-53.",
       approach:
-        "Access was scoped by department rather than granted broadly, so a compromised account stays inside one blast radius. Key Vault carried access policies with soft delete and purge protection enabled, which is what stops a deletion — accidental or malicious — from being final. Data was encrypted at rest and in transit, and backups were automated rather than left to a runbook step someone forgets. Each control was mapped back to an 800-53 family so the design could be read against the framework instead of taken on trust.",
+        "Access was scoped by department rather than granted broadly, so a compromised account stays inside one blast radius. Key Vault carried access policies with soft delete and purge protection enabled, which is what stops a deletion, accidental or malicious, from being final. Data was encrypted at rest and in transit, and backups were automated rather than left to a runbook step someone forgets. Each control was mapped back to an 800-53 family so the design could be read against the framework instead of taken on trust.",
       outcome:
         "The deliverable is a hardened Azure IaaS landing pattern: scoped roles, protected keys, encrypted data paths, and a backup posture that can be audited against the mapped frameworks. The repository holds the architecture, the RBAC model, and the Key Vault configuration notes.",
       notes: [
@@ -141,7 +141,7 @@ export const PROJECTS: Project[] = [
     approach:
       "Assessed access control, continuous monitoring, and risk management. Wrote remediation plans for least-privilege enforcement, SIEM deployment, and structured risk response, plus a PCI-DSS strategy for payment-card processing with role-based responsibilities.",
     outcome:
-      "A gap analysis and remediation roadmap the organization can sequence — control families, owners, and a path to PCI-DSS for cardholder data.",
+      "A gap analysis and remediation roadmap the organization can sequence, with control families, owners, and a path to PCI-DSS for cardholder data.",
     tags: [
       "NIST 800-53",
       "PCI-DSS",
@@ -153,11 +153,11 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/Ouraking/security-audit-compliance",
     writeup: {
       context:
-        "A healthcare IT company wanted its security posture measured against NIST SP 800-53 rather than a generic checklist. It also processed payment cards, which put PCI-DSS in scope alongside the federal control set. A gap list on its own would not have been useful — the organization needed to know what to fix first and who owned it.",
+        "A healthcare IT company wanted its security posture measured against NIST SP 800-53 rather than a generic checklist. It also processed payment cards, which put PCI-DSS in scope alongside the federal control set. A gap list on its own would not have been useful, because the organization needed to know what to fix first and who owned it.",
       approach:
         "I assessed the estate control family by control family, concentrating on access control, continuous monitoring, and risk management, which is where the material gaps were. Each finding got a remediation plan rather than a label: least-privilege enforcement for over-broad access, SIEM deployment for the monitoring gap, and a structured risk-response process to replace ad-hoc decisions. The PCI-DSS strategy for cardholder data was written with role-based responsibilities attached, so the requirements landed on named roles instead of on the organization in general.",
       outcome:
-        "The deliverable is a gap analysis paired with a sequenced remediation roadmap — control families, owners, and an ordered path to PCI-DSS compliance for payment-card processing.",
+        "The deliverable is a gap analysis paired with a sequenced remediation roadmap, with control families, owners, and an ordered path to PCI-DSS compliance for payment-card processing.",
       notes: [
         "Client and system identifiers are omitted; the write-up covers method and control categories.",
         "The assessment is an academic engagement, not a certified audit opinion.",

@@ -49,7 +49,7 @@ export const CERTIFICATIONS: Certification[] = [
     vendor: "Red Hat",
     status: "in-progress",
     target: "2026",
-    note: "Linux system administration — users, storage, networking, and security on RHEL.",
+    note: "Linux system administration: users, storage, networking, and security on RHEL.",
   },
   {
     name: "OSCP (PEN-200)",

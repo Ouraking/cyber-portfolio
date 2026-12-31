@@ -165,7 +165,7 @@ export function ContactSection() {
             organization: formState.organization.trim(),
             topic: track,
             message: formState.message.trim(),
-            _subject: `Portfolio contact (${track}) — ${formState.name.trim()}`,
+            _subject: `Portfolio contact (${track}): ${formState.name.trim()}`,
             _captcha: "false",
             _template: "table",
           }),

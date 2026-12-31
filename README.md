@@ -1,6 +1,6 @@
 ![Cyber Portfolio banner](./repo-banner.svg)
 
-# Security Portfolio — Koffi Jean-Marie Amedjonekou
+# Security Portfolio: Koffi Jean-Marie Amedjonekou
 
 Personal portfolio for a cybersecurity engineer, covering identity, cloud security, vulnerability management, and GRC.
 
@@ -12,10 +12,10 @@ Statically prerendered, no backend, no tracking scripts.
 | --- | --- |
 | Framework | Next.js 16 (App Router, Turbopack) |
 | Language | TypeScript (strict) |
-| Styling | Tailwind CSS v4 — tokens in `src/app/globals.css`, no config file |
+| Styling | Tailwind CSS v4, with tokens in `src/app/globals.css` and no config file |
 | Icons | lucide-react |
 | UI primitives | shadcn/ui (`components.json`; components in `src/components/ui`) |
-| Motion | CSS only — no animation library |
+| Motion | CSS only, no animation library |
 | Fonts | Figtree / JetBrains Mono via `next/font` (self-hosted at build time) |
 | Contact form | Formsubmit.co (no server needed) |
 | Hosting | Vercel |
@@ -68,7 +68,7 @@ src/
 ├── data/                       projects, skills, certifications,
 │                               education, building, community, now
 └── lib/
-    ├── site.ts                 identity and contact — single source of truth
+    ├── site.ts                 identity and contact, single source of truth
     ├── nav.ts                  nav links, shared by navbar and footer
     ├── jsonld.ts               Person + ProfilePage structured data
     └── utils.ts                cn() helper
@@ -78,13 +78,13 @@ src/
 
 ## Placeholders and the headshot
 
-**Education** — `src/data/education.ts` holds real values, but the placeholder guard is still wired: if any field is ever set back to a `[BRACKETED — TODO]` value (say, while adding a degree whose dates are not yet known), the Credentials section and `/resume` render a visible warning and the JSON-LD omits `alumniOf` rather than publishing the placeholder as structured data. The pre-deploy check is unchanged:
+**Education:** `src/data/education.ts` holds real values, but the placeholder guard is still wired: if any field is ever set back to a `[BRACKETED: TODO]` value (say, while adding a degree whose dates are not yet known), the Credentials section and `/resume` render a visible warning and the JSON-LD omits `alumniOf` rather than publishing the placeholder as structured data. The pre-deploy check:
 
 ```bash
-grep -rn "— TODO\]" src/data/education.ts   # must return nothing
+grep -n '"\[.*TODO\]"' src/data/education.ts   # must return nothing
 ```
 
-**Headshot** — `SITE.headshot` is `null`, so the hero shows no photo. To add a photo, drop a square image (roughly 800×800, under 200 KB) in `public/` and set:
+**Headshot:** `SITE.headshot` is `null`, so the hero shows no photo. To add a photo, drop a square image (roughly 800×800, under 200 KB) in `public/` and set:
 
 ```ts
 headshot: { src: "/headshot.jpg", alt: "Koffi Jean-Marie Amedjonekou" },
@@ -104,32 +104,32 @@ Naming caveats, all documented in `globals.css`:
 - `accent` is blue for **text**, links, and focus rings, darkened on light surfaces and lightened on dark ones to clear AA. `accent-solid` is the button fill. `brand` is for decoration and very large text only. It points at `--color-pillar-blue`, the GRC domain's colour, so changing one changes both. The hero canvas, social preview card, and icon files hold their own copies.
 - `pillar-*` colours are decoration (dots, bars, card edges), never text.
 
-`success` and `danger` are semantic only — an earned credential or sent message, a form error. Motion is CSS keyframes and transitions plus one canvas behind the hero, which stops when it is off screen and draws a single still frame under reduced motion.
+`success` and `danger` are semantic only: an earned credential or sent message, and a form error. Motion is CSS keyframes and transitions plus one canvas behind the hero, which stops when it is off screen and draws a single still frame under reduced motion.
 
-> **Note:** sections own their `ScrollReveal` wrapper rather than being wrapped from `page.tsx`. `ScrollReveal` puts a `transform` on its wrapper while it animates, which makes it the containing block for any `position: fixed` descendant — wrapping a whole section breaks fixed-position children such as the contact toast.
+> **Note:** sections own their `ScrollReveal` wrapper rather than being wrapped from `page.tsx`. `ScrollReveal` puts a `transform` on its wrapper while it animates, which makes it the containing block for any `position: fixed` descendant. Wrapping a whole section breaks fixed-position children such as the contact toast.
 
 ## Security
 
 The site is static and takes no user input beyond the contact form, but the headers in `next.config.ts` are set deliberately:
 
-- `Content-Security-Policy` — `default-src 'self'`, with `connect-src`/`form-action` allowing only `formsubmit.co`
-- `Strict-Transport-Security` — 2 years, `includeSubDomains`, preload-eligible
+- `Content-Security-Policy`: `default-src 'self'`, with `connect-src`/`form-action` allowing only `formsubmit.co`
+- `Strict-Transport-Security`: 2 years, `includeSubDomains`, preload-eligible
 - `X-Frame-Options: DENY` and `frame-ancestors 'none'`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
-- `Permissions-Policy` — camera, microphone, geolocation, payment, and USB all denied
+- `Permissions-Policy`: camera, microphone, geolocation, payment, and USB all denied
 - `Cross-Origin-Opener-Policy: same-origin`
-- `poweredByHeader: false` — no framework version disclosure
+- `poweredByHeader: false`: no framework version disclosure
 
 `script-src` allows `'unsafe-inline'`, a deliberate tradeoff: the App Router inlines the RSC flight payload into every prerendered page, and the nonce-based alternative requires middleware that would opt every route out of static generation. `object-src 'none'` and `base-uri 'self'` blunt the impact.
 
-Contact form input is never rendered back as HTML — React escapes all JSX. There are two `dangerouslySetInnerHTML` uses, both in `layout.tsx`: a constant script that applies the saved theme, and a static JSON-LD object built from the data layer with `<` escaped. No user input reaches either.
+Contact form input is never rendered back as HTML, because React escapes all JSX. There are two `dangerouslySetInnerHTML` uses, both in `layout.tsx`: a constant script that applies the saved theme, and a static JSON-LD object built from the data layer with `<` escaped. No user input reaches either.
 
 ## Configuration
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Absolute base for `og:image`, canonical URLs, the sitemap, and JSON-LD. Optional — falls back to Vercel's `VERCEL_PROJECT_PRODUCTION_URL` on deploys, then `localhost:3000`. Set this once a custom domain is attached. |
+| `NEXT_PUBLIC_SITE_URL` | Absolute base for `og:image`, canonical URLs, the sitemap, and JSON-LD. Optional. Falls back to Vercel's `VERCEL_PROJECT_PRODUCTION_URL` on deploys, then `localhost:3000`. Set this once a custom domain is attached. |
 
 ## Accessibility
 

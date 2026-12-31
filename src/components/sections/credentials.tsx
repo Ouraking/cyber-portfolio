@@ -28,7 +28,7 @@ export function CredentialsSection() {
             className="mt-6 rounded-lg border border-danger/30 bg-danger/5 px-4 py-3 font-mono text-xs text-danger"
             role="note"
           >
-            Placeholder content — fill in src/data/education.ts before deploying.
+            Placeholder content. Fill in src/data/education.ts before deploying.
           </p>
         )}
 

@@ -25,7 +25,7 @@ import { COMMUNITY, MEMBERSHIPS } from "@/data/community";
  */
 export const metadata: Metadata = {
   title: `Resume | ${SITE.name}`,
-  description: `${SITE.name} — ${SITE.primaryLine}`,
+  description: `${SITE.name}. ${SITE.primaryLine}.`,
   robots: { index: false, follow: true },
 };
 
@@ -53,7 +53,7 @@ export default function ResumePage() {
             className="mt-6 rounded-lg border border-danger/30 bg-danger/5 px-4 py-3 font-mono text-xs text-danger print:hidden"
             role="note"
           >
-            Education still holds placeholders — fill in src/data/education.ts.
+            Education still holds placeholders. Fill in src/data/education.ts.
           </p>
         )}
 
@@ -151,7 +151,7 @@ export default function ResumePage() {
             {BUILDING.map((item) => (
               <li key={item.name}>
                 <span className="font-medium text-foreground">{item.name}</span>
-                {" — "}
+                {": "}
                 {item.description}
               </li>
             ))}

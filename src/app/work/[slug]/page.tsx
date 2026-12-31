@@ -35,7 +35,7 @@ export async function generateMetadata({
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
-      title: `${project.title} — ${SITE.name}`,
+      title: `${project.title} | ${SITE.name}`,
       description: project.outcome,
       url: `/work/${project.slug}`,
       // The card itself comes from opengraph-image.tsx in this segment, which

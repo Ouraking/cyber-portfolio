@@ -19,7 +19,7 @@ export const NOW: { updated: string; updatedLabel: string; items: NowItem[] } = 
   items: [
     {
       label: "Focus",
-      text: "Active Directory attack paths — Kerberoasting, AS-REP roasting, and Pass-the-Hash — in a self-hosted lab, documenting enumeration with BloodHound and PowerView ahead of PEN-200.",
+      text: "Active Directory attack paths (Kerberoasting, AS-REP roasting, and Pass-the-Hash) in a self-hosted lab, documenting enumeration with BloodHound and PowerView ahead of PEN-200.",
     },
     {
       label: "Studying",
@@ -29,7 +29,7 @@ export const NOW: { updated: string; updatedLabel: string; items: NowItem[] } = 
       // "Preparing" and "developing" are the accurate words. Nothing here is
       // published, presented, or peer-reviewed, and the copy must not say so.
       label: "Research",
-      text: "Preparing applied research for upcoming international cybersecurity conferences — an argument I'm developing that offline-first EdTech design is also a privacy and security architecture.",
+      text: "Preparing applied research for upcoming international cybersecurity conferences. The argument I'm developing is that offline-first EdTech design is also a privacy and security architecture.",
     },
     {
       label: "Looking for",

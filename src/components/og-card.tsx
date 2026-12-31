@@ -13,7 +13,7 @@ import { SITE } from "@/lib/site";
  * keeps it compatible with the CSP in next.config.ts.
  */
 
-export const OG_ALT = `${SITE.name} — ${SITE.role}`;
+export const OG_ALT = `${SITE.name}, ${SITE.role}`;
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
